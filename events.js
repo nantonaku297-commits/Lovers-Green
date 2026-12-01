@@ -81,7 +81,7 @@ window.EVENTS = [
     lineup: ["DJ ACE from Jahworks", "YZN", "LUNA", "SEEDMAN", "SWEETYDOGG", "KIPPEI", "TK"],
     price: "",
     note: "Food: Frequency Chigasaki (Yuno), Bistro楽 (Raku)",
-    flyer: ""
+    flyer: "flyers/2026-05-30.jpg"
   },
   {
     date: "2026-07-04", open: "16:00", close: "23:00",
@@ -115,10 +115,10 @@ window.EVENTS = [
     title: "LOVER'S GREEN vol.13 Xmas \"White\" Party",
     venue: "BUTCHER No Ginger", city: "江ノ島", type: "own",
     lineup: ["Star I (Live)", "bopcat.jr (Live)", "Narse crew (Live)", "kiki (Live)", "Leo (Live)", "Wency (Live)", "Slowdy (Live)", "MARRZ (Live)", "Lover's Green Sound", "YZN", "Zion", "Kippei", "Nambali & Minato", "Raku", "Luna", "meg", "CLUCHAUS"],
-    price: "",
+    price: "¥2,000",
     note: "ドレスコード \"White\"（全身白でもワンポイントでもOK）/ reggae, dancehall, hiphop, afrobeats, house, jungle / Photo: Dara / VJ: SHEGAR",
     infoUrl: "https://www.instagram.com/p/DfzTqFlmv5n/",
-    flyer: ""
+    flyer: "flyers/2026-12-12.jpg"
   }
 ];
 

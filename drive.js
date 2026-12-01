@@ -1,5 +1,7 @@
-// ===== HERO：トラック × フライヤーのスクロール演出 =====
-// スクロール量に合わせて道路と看板（フライヤー）が流れ、トラックが走っているように見せる。
+// ===== HERO：トラック × フライヤーの演出 =====
+// PC：縦スクロールに合わせて道路と看板（フライヤー）が流れ、トラックが走っているように見せる。
+// スマホ：トップ画面を横にスワイプするとトラックが進む（縦スクロールはそのまま下の内容へ）。
+// フライヤーをタップ / クリックすると詳細が開く（main.js の LG_openEvent）。
 // フライヤーは events.js の EVENTS から古い順に自動で並びます。
 (function () {
   const section = document.getElementById("drive");
@@ -27,8 +29,16 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!n) { section.classList.add("is-static"); return; }
 
-  // スクロールの長さ：フライヤー1枚につき画面0.45枚分
-  const setHeight = () => { section.style.height = `${Math.round((1.5 + n * 0.45) * 100)}svh`; };
+  // スマホはスワイプで進める
+  const swipeMQ = window.matchMedia("(max-width: 820px)");
+  let swipe = swipeMQ.matches, sp = 0, vel = 0, glide = 0;
+  // PCのスクロールの長さ：フライヤー1枚につき画面0.45枚分
+  const setHeight = () => {
+    swipe = swipeMQ.matches;
+    section.classList.toggle("is-swipe", swipe);
+    section.style.height = swipe ? "" : `${Math.round((1.5 + n * 0.45) * 100)}svh`;
+    hint.textContent = swipe ? "SWIPE ←" : "SCROLL";
+  };
   setHeight();
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -64,9 +74,13 @@
 
   function update() {
     ticking = false;
-    const rect = section.getBoundingClientRect();
-    const total = section.offsetHeight - vh;
-    const p = clamp(-rect.top / (total || 1));
+    let p;
+    if (swipe) p = sp;
+    else {
+      const rect = section.getBoundingClientRect();
+      const total = section.offsetHeight - vh;
+      p = clamp(-rect.top / (total || 1));
+    }
     const t = clamp((p - T_START) / (T_END - T_START));
 
     // 看板の列：最初は画面の右外、最後は左外へ
@@ -116,9 +130,57 @@
     section.classList.toggle("is-moving", t > 0 && t < 1);
   }
 
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  const onScroll = () => { if (swipe) return; if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+  // ---------- スマホ：横スワイプで進む ----------
+  // 指1本分の横移動で進む量。旅全体 ≒ 画面幅 ×（1.2 + フライヤー数 × 0.55）
+  const swipeLen = () => vw * (1.2 + n * 0.55);
+  const stage = section.querySelector(".drive-sticky");
+  let down = null, moved = 0, lastX = 0, lastT = 0, dragged = false;
+  const animateGlide = () => {
+    if (Math.abs(vel) < 0.00002) { vel = 0; glide = 0; return; }
+    sp = clamp(sp + vel * 16); vel *= 0.94;
+    if (sp <= 0 || sp >= 1) vel = 0;
+    update(); glide = requestAnimationFrame(animateGlide);
+  };
+  stage.addEventListener("pointerdown", (ev) => {
+    if (!swipe || ev.button > 0) return;
+    if (ev.target.closest("a, button")) return;
+    cancelAnimationFrame(glide); vel = 0;
+    down = { x: ev.clientX, y: ev.clientY }; moved = 0; dragged = false; lastX = ev.clientX; lastT = performance.now();
+  });
+  window.addEventListener("pointermove", (ev) => {
+    if (!down) return;
+    const dx = ev.clientX - lastX, now = performance.now();
+    moved += Math.abs(dx);
+    if (Math.abs(ev.clientX - down.x) > 8) dragged = true;
+    sp = clamp(sp - dx / swipeLen());
+    vel = (-dx / swipeLen()) / Math.max(1, now - lastT);
+    lastX = ev.clientX; lastT = now;
+    update();
+  }, { passive: true });
+  const endDrag = (ev) => {
+    if (!down) return;
+    const wasTap = !dragged && moved < 8;
+    down = null;
+    if (wasTap && ev.type === "pointerup") {
+      const b = ev.target.closest && ev.target.closest(".board");
+      if (b && window.LG_openEvent) window.LG_openEvent(shows[+b.dataset.i]);
+      return;
+    }
+    if (Math.abs(vel) > 0.00005) { vel = Math.max(-0.004, Math.min(0.004, vel)); glide = requestAnimationFrame(animateGlide); }
+  };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", () => { down = null; });
+
+  // PC：フライヤーをクリックで詳細
+  boards.forEach((b) => b.addEventListener("click", () => {
+    if (swipe) return;
+    if (window.LG_openEvent) window.LG_openEvent(shows[+b.dataset.i]);
+  }));
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", () => { setHeight(); measure(); });
+  swipeMQ.addEventListener && swipeMQ.addEventListener("change", () => { setHeight(); measure(); });
   window.addEventListener("load", measure);
   measure();
   requestAnimationFrame(update);

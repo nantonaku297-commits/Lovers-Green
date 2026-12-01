@@ -15,6 +15,52 @@
     a.addEventListener("click", () => document.body.classList.remove("nav-open"))
   );
 
+  // ---------- イベント詳細（フライヤーやタイトルをタップ / クリックで開く） ----------
+  const WDJ = ["日", "月", "火", "水", "木", "金", "土"];
+  const modal = document.createElement("div");
+  modal.className = "ev-modal"; modal.hidden = true;
+  modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true");
+  modal.innerHTML = '<div class="ev-backdrop" data-close></div><div class="ev-sheet" tabindex="-1"><button class="ev-close" data-close aria-label="閉じる">×</button><div class="ev-body" id="ev-body"></div></div>';
+  document.body.appendChild(modal);
+  let lastFocus = null;
+  const closeModal = () => { modal.hidden = true; document.body.classList.remove("modal-open"); if (lastFocus) lastFocus.focus(); };
+  modal.addEventListener("click", (ev) => { if (ev.target.closest("[data-close]")) closeModal(); });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !modal.hidden) closeModal(); });
+  window.LG_openEvent = (e) => {
+    if (!e) return;
+    lastFocus = document.activeElement;
+    const d = new Date(e.date + "T00:00:00");
+    const isNext = new Date(e.date + "T23:59:59") >= new Date();
+    const time = e.open ? (e.close ? `${e.open} - ${e.close}` : `OPEN ${e.open}`) : "";
+    const place = [e.venue, e.city].filter(Boolean).join(" / ");
+    const rows = [
+      ["日時", `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}（${WDJ[d.getDay()]}）${time ? " " + time : ""}`],
+      ["会場", place],
+      ["料金", e.price],
+    ].filter((r) => r[1]);
+    const acts = [];
+    if (isNext && e.ticketUrl && C.features && C.features.tickets) acts.push(`<a class="btn btn-primary" href="${esc(e.ticketUrl)}" target="_blank" rel="noopener">チケット</a>`);
+    if (e.infoUrl) acts.push(`<a class="btn btn-primary" href="${esc(e.infoUrl)}" target="_blank" rel="noopener">Instagramで見る</a>`);
+    if (e.flyer) acts.push(`<a class="btn btn-ghost" href="${esc(e.flyer)}" target="_blank" rel="noopener">フライヤーを拡大</a>`);
+    $("#ev-body").innerHTML = `
+      ${e.flyer ? `<div class="ev-pic"><img src="${esc(e.flyer)}" alt="${esc(e.title)}"></div>` : ""}
+      <div class="ev-info">
+        <p class="ev-tag">${isNext ? "<em>NEXT</em>" : "PAST"} ${e.type === "own" ? "主催" : "出演"}</p>
+        <h3>${esc(e.title)}</h3>
+        <dl>${rows.map((r) => `<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}</dl>
+        ${e.lineup && e.lineup.length ? `<h4>Lineup</h4><ul class="ev-lineup">${e.lineup.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${e.note ? `<p class="ev-note">${esc(e.note)}</p>` : ""}
+        ${acts.length ? `<div class="ev-acts">${acts.join("")}</div>` : ""}
+      </div>`;
+    modal.hidden = false; document.body.classList.add("modal-open");
+    modal.querySelector(".ev-sheet").scrollTop = 0;
+    modal.querySelector(".ev-close").focus();
+  };
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".ev-open");
+    if (b) window.LG_openEvent(EVENTS[+b.dataset.ev]);
+  });
+
   // ---------- Config ----------
   document.querySelectorAll("[data-config]").forEach((el) => (el.textContent = C[el.dataset.config] || ""));
   $("#year").textContent = new Date().getFullYear();
@@ -42,9 +88,9 @@
     if (e.infoUrl) acts.push(`<a class="btn btn-ghost" href="${esc(e.infoUrl)}" target="_blank" rel="noopener">詳細</a>`);
     return `<li class="event">
       <div class="event-date"><span class="md">${md}</span><span class="y">${d.getFullYear()} ${WD[d.getDay()]}</span></div>
-      <div><p class="event-title">${badge}${esc(e.title)}</p><p class="event-meta">${meta}${lineup}</p>${e.note ? `<p class="event-note">${esc(e.note)}</p>` : ""}</div>
+      <div><p class="event-title"><button class="ev-open" data-ev="${EVENTS.indexOf(e)}">${badge}${esc(e.title)}</button></p><p class="event-meta">${meta}${lineup}</p>${e.note ? `<p class="event-note">${esc(e.note)}</p>` : ""}</div>
       <div class="event-actions">${acts.join("")}</div>
-      ${e.flyer ? `<a href="${esc(e.flyer)}" target="_blank" rel="noopener"><img class="event-flyer" src="${esc(e.flyer)}" alt="${esc(e.title)} flyer" loading="lazy"></a>` : ""}
+      ${e.flyer ? `<button class="ev-open ev-open-pic" data-ev="${EVENTS.indexOf(e)}" aria-label="${esc(e.title)} の詳細"><img class="event-flyer" src="${esc(e.flyer)}" alt="${esc(e.title)} flyer" loading="lazy"></button>` : ""}
     </li>`;
   }
   function renderEvents(which) {
