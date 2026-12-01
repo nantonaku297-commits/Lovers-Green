@@ -33,6 +33,11 @@ window.SITE_CONFIG = {
     // "https://www.instagram.com/reel/xxxxxxxx/"
   ],
 
+  // サイトで流せる曲（audioフォルダ）。空なら非表示。
+  tracks: [
+    { title: "Guidance", artist: "Lover's Green Dub", src: "audio/guidance_lovers_green_dub.mp3" }
+  ],
+
   // プレスキット（EPK）のPDFなど。空なら非表示。
   epkUrl: "",
 
@@ -42,14 +47,14 @@ window.SITE_CONFIG = {
     lead: "Lover's GreenのサウンドシステムとDJ機材をレンタルしています。小さなパーティーから大きなイベントまで、はじめの一歩をサポートします。",
     scenes: ["イベント・パーティー", "野外でのDJ", "プライベート利用"],
     sets: [
-      { name: "DJセット", detail: "DDJ-REV5 + MG10XU + マイク", price: "¥10,000" },
-      { name: "フルセット", detail: "スピーカー2台 + DDJ-REV5 + MG10XU + マイク", price: "¥15,000" }
+      { name: "DJセット", detail: "DDJ-REV5 + MG10XU + マイク", price: "¥8,500" },
+      { name: "フルセット", detail: "スピーカー2台 + DDJ-REV5 + MG10XU + マイク", price: "¥13,000" }
     ],
     items: [
       { name: "スピーカー 1台", detail: "Mackie Thump212XT", price: "¥4,000" },
       { name: "スピーカー 2台セット", detail: "Mackie Thump212XT", price: "¥7,000" },
-      { name: "DJコントローラー", detail: "Pioneer DJ DDJ-REV5", price: "¥7,000" },
-      { name: "ミキサー", detail: "YAMAHA MG10XU", price: "¥3,000" },
+      { name: "DJコントローラー", detail: "Pioneer DJ DDJ-REV5", price: "¥6,000" },
+      { name: "ミキサー", detail: "YAMAHA MG10XU", price: "¥2,000" },
       { name: "マイク", detail: "SHURE SM58SE", price: "¥2,000" }
     ],
     pa: {
@@ -68,7 +73,7 @@ window.SITE_CONFIG = {
     // 空の間は「準備中」の枠が表示されます。
     photos: [],
     dm: "https://ig.me/m/lovers__green",
-    note: "料金はすべて1日あたり。機材単体のレンタルもOK。設営・PAサポートもご相談ください。"
+    note: "料金はすべて1日あたり。機材単体のレンタルもOK。PAサポートプランは機材をレンタルした方が対象です。"
   },
 
   // 将来機能のフラグ

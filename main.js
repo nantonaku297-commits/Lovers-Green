@@ -63,11 +63,40 @@
   document.querySelectorAll(".filter button").forEach((x) => x.classList.toggle("is-active", x.dataset.filter === startTab));
   renderEvents(startTab);
 
-  // Flyer archive (新しい順)
-  $("#flyers").innerHTML = EVENTS.filter((e) => e.flyer)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .map((e) => `<a href="${esc(e.flyer)}" target="_blank" rel="noopener"><img src="${esc(e.flyer)}" alt="${esc(e.title)}" loading="lazy"><span>${esc(e.date.replace(/-/g, "."))}</span></a>`)
-    .join("");
+  // Road So Far：上から古い順に並べ、真上から見たトラックがスクロールに合わせて道を進む
+  const road = $("#road");
+  if (road) {
+    const list = EVENTS.slice().sort((a, b) => a.date.localeCompare(b.date));
+    $("#road-stops").innerHTML = list.map((e, i) => {
+      const isNext = upcoming.includes(e);
+      const place = [e.venue, e.city].filter(Boolean).join(" / ");
+      const pic = e.flyer
+        ? `<a class="stop-pic" href="${esc(e.flyer)}" target="_blank" rel="noopener"><img src="${esc(e.flyer)}" alt="${esc(e.title)}" loading="lazy"></a>`
+        : `<div class="stop-pic stop-pic-empty"><span>${isNext ? "COMING SOON" : "NO FLYER"}</span></div>`;
+      return `<li class="stop${i % 2 ? " is-right" : ""}${isNext ? " is-next" : ""}">
+        <div class="stop-card">${pic}
+          <div class="stop-text"><span class="stop-date">${isNext ? "<em>NEXT</em>" : ""}${esc(e.date.replace(/-/g, "."))}</span>
+          <b>${esc(e.title)}</b>${place ? `<small>${esc(place)}</small>` : ""}
+          ${e.infoUrl ? `<a class="stop-link" href="${esc(e.infoUrl)}" target="_blank" rel="noopener">詳細を見る</a>` : ""}</div>
+        </div><span class="stop-pin" aria-hidden="true"></span></li>`;
+    }).join("");
+    const truckEl = $("#road-truck"), stops = [...road.querySelectorAll(".stop")];
+    let rt = false;
+    const roadUpdate = () => {
+      rt = false;
+      const r = road.getBoundingClientRect(), vh = window.innerHeight;
+      const th = truckEl.offsetHeight;
+      const p = Math.min(1, Math.max(0, (vh * 0.5 - r.top) / (r.height || 1)));
+      const y = p * (r.height - th);
+      truckEl.style.transform = `translate3d(-50%, ${y}px, 0)`;
+      const front = r.top + y + th;
+      stops.forEach((li) => { const b = li.getBoundingClientRect(); li.classList.toggle("is-passed", front >= b.top + b.height * 0.35); });
+    };
+    window.addEventListener("scroll", () => { if (!rt) { rt = true; requestAnimationFrame(roadUpdate); } }, { passive: true });
+    window.addEventListener("resize", roadUpdate);
+    window.addEventListener("load", roadUpdate);
+    roadUpdate();
+  }
 
   // Next event + countdown
   const next = upcoming[0];
@@ -113,7 +142,46 @@
   const reelHtml = videos.map((u) => `<div class="reel"><iframe loading="lazy" src="${esc(u)}embed/" title="Instagram Reel" allowtransparency="true" allow="encrypted-media; picture-in-picture" scrolling="no"></iframe></div>`).join("");
   const mixHtml = mixes.map((u) => `<iframe loading="lazy" allow="autoplay" src="${esc(u)}" title="Mix"></iframe>`).join("");
   $("#mixes").innerHTML = (reelHtml ? `<div class="reels">${reelHtml}</div>` : "") + (mixHtml ||
-    '<div class="placeholder">Mix 準備中。SoundCloud / Mixcloud の埋め込みURLを config.js に追加すると表示されます。</div>');
+    ((C.tracks || []).length ? "" : '<div class="placeholder">Mix 準備中。SoundCloud / Mixcloud の埋め込みURLを config.js に追加すると表示されます。</div>'));
+
+  // ---------- Track player（曲を再生すると波形とスピーカーが音に合わせて揺れる） ----------
+  const tracks = C.tracks || [];
+  if (tracks.length) {
+    const t = tracks[0];
+    $("#tracks").innerHTML = `<div class="player" id="player">
+      <button class="player-btn" id="player-btn" aria-label="再生"><span class="i-play"></span></button>
+      <div class="player-info"><b>${esc(t.title)}</b><small>${esc(t.artist || "")}</small>
+        <div class="player-bar" id="player-bar"><i id="player-fill"></i></div></div>
+      <span class="player-time" id="player-time">0:00</span>
+      <audio id="player-audio" preload="none" src="${esc(t.src)}"></audio></div>`;
+    const audio = $("#player-audio"), btn = $("#player-btn"), fill = $("#player-fill"), time = $("#player-time"), bar = $("#player-bar");
+    let actx = null, analyser = null;
+    const fmt = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
+    btn.addEventListener("click", async () => {
+      if (!actx) {
+        try {
+          actx = new (window.AudioContext || window.webkitAudioContext)();
+          const src = actx.createMediaElementSource(audio);
+          analyser = actx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = .75;
+          src.connect(analyser); analyser.connect(actx.destination);
+          window.LG_ANALYSER = analyser;
+        } catch (e) { /* 解析できない環境でも再生はする */ }
+      }
+      if (actx && actx.state === "suspended") await actx.resume();
+      if (audio.paused) audio.play(); else audio.pause();
+    });
+    audio.addEventListener("play", () => { $("#player").classList.add("is-playing"); btn.setAttribute("aria-label", "一時停止"); window.LG_PLAYING = true; });
+    audio.addEventListener("pause", () => { $("#player").classList.remove("is-playing"); btn.setAttribute("aria-label", "再生"); window.LG_PLAYING = false; });
+    audio.addEventListener("timeupdate", () => {
+      fill.style.transform = `scaleX(${audio.duration ? audio.currentTime / audio.duration : 0})`;
+      time.textContent = fmt(audio.currentTime);
+    });
+    bar.addEventListener("click", (ev) => {
+      if (!audio.duration) return;
+      const r = bar.getBoundingClientRect();
+      audio.currentTime = ((ev.clientX - r.left) / r.width) * audio.duration;
+    });
+  }
 
   // ---------- SNS ----------
   const ICON = {

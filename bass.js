@@ -1,5 +1,6 @@
 // ===== 試作：ベースで揺れる波形とスピーカー =====
-// 音は鳴らさず、ワンドロップ（約76BPM、3拍目にキック）のリズムで画面だけ揺らす。
+// 曲を再生していない間は、ワンドロップ（約76BPM、3拍目にキック）のリズムで画面だけ揺らす。
+// Mix欄の曲を再生すると、実際の低音に合わせて揺れる。
 // スクロールの勢いでも少し大きく揺れる。config.js の features.bassFx=false で非表示。
 (function () {
   const C = window.SITE_CONFIG || {};
@@ -42,18 +43,32 @@
   const BEAT = 60 / 76;
   // ベースラインの8分音符ごとの強さ（2小節）
   const LINE = [1, 0, .6, .8, 0, .7, .5, 0, 1, 0, .6, 0, .9, .6, .4, 0];
+  let freq = null, lastLo = 0;
   const COLORS = ["#a9d8e8", "#f5b4c8", "#f2b632"];
 
   function loop(now) {
     if (!visible) return;
     const s = now / 1000;
     const inBar = (s % (BEAT * 4)) / BEAT;          // 0〜4
-    const kick = Math.exp(-Math.max(0, inBar - 2) * 7) * (inBar >= 2 ? 1 : 0); // 3拍目
+    let kick = Math.exp(-Math.max(0, inBar - 2) * 7) * (inBar >= 2 ? 1 : 0); // 3拍目
     const step = Math.floor(s / (BEAT / 2)) % LINE.length;
     const stepT = (s % (BEAT / 2)) / (BEAT / 2);
-    const bass = LINE[step] * Math.exp(-stepT * 3.5);
+    let bass = LINE[step] * Math.exp(-stepT * 3.5);
     push *= 0.94;
-    const energy = Math.min(1.4, kick * 0.9 + bass * 0.5 + push * 0.6);
+    let energy = Math.min(1.4, kick * 0.9 + bass * 0.5 + push * 0.6);
+    // 曲を再生中は、実際の低音の大きさで揺らす
+    const an = window.LG_ANALYSER;
+    if (an && window.LG_PLAYING) {
+      if (!freq || freq.length !== an.frequencyBinCount) freq = new Uint8Array(an.frequencyBinCount);
+      an.getByteFrequencyData(freq);
+      let lo = 0; for (let i = 1; i < 8; i++) lo += freq[i];          // 約40-350Hz
+      let mid = 0; for (let i = 8; i < 40; i++) mid += freq[i];
+      lo = lo / (7 * 255); mid = mid / (32 * 255);
+      const hit = Math.max(0, lo - lastLo) * 4; lastLo = lo * 0.9 + lastLo * 0.1;
+      kick = Math.min(1, hit + lo * 0.35);
+      bass = Math.min(1, lo);
+      energy = Math.min(1.5, lo * 1.1 + mid * 0.4 + hit + push * 0.4);
+    }
 
     box.style.setProperty("--kick", kick.toFixed(3));
     box.style.setProperty("--bass", bass.toFixed(3));

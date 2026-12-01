@@ -6,7 +6,7 @@
 window.EVENTS = [
   {
     date: "2024-09-14", open: "19:30", close: "21:30",
-    title: "Lover's Green DJ Cruising Party vol.1",
+    title: "Lover's Green vol.1 DJ Cruising Party",
     venue: "みなとみらい ぷかり桟橋", city: "Yokohama", type: "own",
     lineup: ["YUKI", "RAKU", "and more"],
     note: "Photo: Yuto / Tokiharu / Ryunosuke",
@@ -42,9 +42,9 @@ window.EVENTS = [
     date: "2025-04-25", open: "17:30", close: "22:00",
     title: "LOVER'S GREEN",
     venue: "楽園（ブランチ茅ヶ崎2 1F）", city: "Chigasaki", type: "own",
-    lineup: ["Seedman", "Raku", "HIGH SOUND", "Goodmawning"],
+    lineup: ["導楽 (Special Guest)", "Seedman", "Raku", "HIGH SOUND", "Goodmawning"],
     price: "¥4,000",
-    note: "Special Guest Live / Used & Flea Market: Tsukihi, Sakaken / Food: Bistro楽, 楽園 / Photo: Yuto",
+    note: "Special Guest: 導楽 / Used & Flea Market: Tsukihi, Sakaken / Food: Bistro楽, 楽園 / Photo: Yuto",
     flyer: "flyers/2025-04-25.jpg"
   },
   {
@@ -67,7 +67,7 @@ window.EVENTS = [
   },
   {
     date: "2026-01-17", open: "14:00", close: "22:00",
-    title: "LOVER'S GREEN ネオトキワ未来ツアー横浜編",
+    title: "LOVER'S GREEN vol.9 ネオトキワ未来ツアー横浜編",
     venue: "BACKYARD Brooklyn Park Yokohama", city: "Yokohama", type: "own",
     lineup: ["Neo Tokiwa (Special Guest Live)", "Wency", "ruca with Yuten", "KING LIFE STAR (Sound System)", "Ace Souljah fr Cool Runnings", "Yuzan", "Sweetydogg", "Zion fr Cool Runnings", "Seedman", "High Sound", "Luna", "Kippei"],
     note: "Neo Tokiwa: Zendaman, SOMAJI, Jr.SANTA, ARIWA, Yoppy, U the Star, Tanzi",
@@ -75,17 +75,26 @@ window.EVENTS = [
     flyer: "flyers/2026-01-17.jpg"
   },
   {
-    date: "2026-07-04", open: "16:00", close: "23:00",
-    title: "LOVER'S GREEN",
+    date: "2026-05-30", open: "16:00", close: "23:00",
+    title: "LOVER'S GREEN vol.10 Time To Get Loud",
     venue: "Frequency Chigasaki", city: "Chigasaki", type: "own",
-    lineup: ["ZENDAMAN ONEDER (Special Guest Live)", "Narse (Live)", "Sweetydogg", "kippei", "YZN", "Father Bros", "CLUCHAUS", "IBJ", "MAPO"],
+    lineup: ["DJ ACE from Jahworks", "YZN", "LUNA", "SEEDMAN", "SWEETYDOGG", "KIPPEI", "TK"],
+    price: "",
+    note: "Food: Frequency Chigasaki (Yuno), Bistro楽 (Raku)",
+    flyer: ""
+  },
+  {
+    date: "2026-07-04", open: "16:00", close: "23:00",
+    title: "LOVER'S GREEN vol.11",
+    venue: "Frequency Chigasaki", city: "Chigasaki", type: "own",
+    lineup: ["ZENDAMAN (Special Guest)", "ONEDER (Special Guest)", "Narse (Live)", "Sweetydogg", "kippei", "YZN", "Father Bros", "CLUCHAUS", "IBJ", "MAPO"],
     note: "MC: Zion, Seedman / PA & System: 三四音響 / Food: Bistro楽",
     price: "¥3,000（16:00-18:00）/ ¥3,500（18:00-）",
     flyer: "flyers/2026-07-04.jpg"
   },
   {
     date: "2026-10-10", open: "16:00", close: "23:00",
-    title: "LOVER'S GREEN 2",
+    title: "LOVER'S GREEN vol.12 2nd Anniversary",
     venue: "Frequency Chigasaki", city: "Chigasaki", type: "own",
     lineup: ["Youth of Roots (Special Guest)", "Yoppy (Special Guest)", "King Life Star", "Madmyaz", "Lover's Green Sound", "IBJ", "Kippei", "YZN", "Zion"],
     price: "¥3,500（Lover's Green IG Follower）",
@@ -95,11 +104,21 @@ window.EVENTS = [
   {
     date: "2026-11-09", open: "16:00", close: "21:00",
     title: "GREEN MONDAY グリマン",
-    venue: "", city: "", type: "own",
+    venue: "ヤマブキ", city: "", type: "own",
     lineup: ["Lovers Green & Friends"],
     price: "ADM ¥1,000",
     note: "21:00からLounge Time",
     flyer: "flyers/2026-11-09.jpg"
+  },
+  {
+    date: "2026-12-12", open: "15:00", close: "23:00",
+    title: "LOVER'S GREEN vol.13 Xmas \"White\" Party",
+    venue: "BUTCHER No Ginger", city: "江ノ島", type: "own",
+    lineup: ["Star I (Live)", "bopcat.jr (Live)", "Narse crew (Live)", "kiki (Live)", "Leo (Live)", "Wency (Live)", "Slowdy (Live)", "MARRZ (Live)", "Lover's Green Sound", "YZN", "Zion", "Kippei", "Nambali & Minato", "Raku", "Luna", "meg", "CLUCHAUS"],
+    price: "",
+    note: "ドレスコード \"White\"（全身白でもワンポイントでもOK）/ reggae, dancehall, hiphop, afrobeats, house, jungle / Photo: Dara / VJ: SHEGAR",
+    infoUrl: "https://www.instagram.com/p/DfzTqFlmv5n/",
+    flyer: ""
   }
 ];
 
