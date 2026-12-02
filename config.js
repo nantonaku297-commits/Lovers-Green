@@ -8,9 +8,8 @@ window.SITE_CONFIG = {
   // 問い合わせ先メール（フォームが使えない時の予備）
   email: "loversgreen0914@gmail.com",
 
-  // Formspree（https://formspree.io）で発行したエンドポイント。
-  // 空のままだとフォーム送信時にメールアプリが開きます。
-  formEndpoint: "",
+  // お問い合わせフォームの送信先（FormSubmit）。空にするとGmailで送るリンクだけ出ます。
+  formEndpoint: "https://formsubmit.co/ajax/loversgreen0914@gmail.com",
 
   // SNS。空欄のものは表示されません。
   sns: {

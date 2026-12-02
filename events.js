@@ -3,6 +3,7 @@
 // type: "own"（主催）/ "guest"（出演）
 // flyer: flyersフォルダの画像。空なら非表示。
 // ticketUrl: 将来の前売り券リンク。空なら非表示。
+// photosUrl: 当日の写真のページ（Googleフォトの共有アルバムなど）。入れると「当日の写真を見る」ボタンが出る。
 window.EVENTS = [
   {
     date: "2024-09-14", open: "19:30", close: "21:30",

@@ -41,6 +41,7 @@
     const acts = [];
     if (isNext && e.ticketUrl && C.features && C.features.tickets) acts.push(`<a class="btn btn-primary" href="${esc(e.ticketUrl)}" target="_blank" rel="noopener">チケット</a>`);
     if (e.infoUrl) acts.push(`<a class="btn btn-primary" href="${esc(e.infoUrl)}" target="_blank" rel="noopener">Instagramで見る</a>`);
+    if (e.photosUrl) acts.push(`<a class="btn btn-primary" href="${esc(e.photosUrl)}" target="_blank" rel="noopener">当日の写真を見る</a>`);
     if (e.flyer) acts.push(`<a class="btn btn-ghost" href="${esc(e.flyer)}" target="_blank" rel="noopener">フライヤーを拡大</a>`);
     $("#ev-body").innerHTML = `
       ${e.flyer ? `<div class="ev-pic"><img src="${esc(e.flyer)}" alt="${esc(e.title)}"></div>` : ""}
@@ -86,6 +87,7 @@
     const acts = [];
     if (!isPast && e.ticketUrl && C.features && C.features.tickets) acts.push(`<a class="btn btn-primary" href="${esc(e.ticketUrl)}" target="_blank" rel="noopener">チケット</a>`);
     if (e.infoUrl) acts.push(`<a class="btn btn-ghost" href="${esc(e.infoUrl)}" target="_blank" rel="noopener">詳細</a>`);
+    if (e.photosUrl) acts.push(`<a class="btn btn-ghost" href="${esc(e.photosUrl)}" target="_blank" rel="noopener">当日の写真を見る</a>`);
     return `<li class="event">
       <div class="event-date"><span class="md">${md}</span><span class="y">${d.getFullYear()} ${WD[d.getDay()]}</span></div>
       <div class="event-info"><p class="event-title">${badge}${esc(e.title)}</p><p class="event-meta">${meta}${lineup}</p>${e.note ? `<p class="event-note">${esc(e.note)}</p>` : ""}</div>
@@ -262,7 +264,7 @@
     }
     $("#rental-for").innerHTML = (R.forWho || []).map((x) => `<li>${esc(x)}</li>`).join("");
     const photos = R.photos || [];
-    $("#rental-photos").innerHTML = photos.length
+    if ($("#rental-photos")) $("#rental-photos").innerHTML = photos.length
       ? photos.map((p) => `<a href="${esc(p.src)}" target="_blank" rel="noopener"><img src="${esc(p.src)}" alt="${esc(p.alt || "機材写真")}" loading="lazy"></a>`).join("")
       : ["Speaker", "DJ Controller", "Mixer"].map((t) => `<div class="photo-soon"><b>${t}</b><span>写真 準備中</span></div>`).join("");
     const dm = $("#rental-dm");
@@ -285,23 +287,32 @@
   if (ig) { $("#ig-phone").href = ig; $("#ig-handle").href = ig; }
 
   // ---------- Booking form ----------
+  // FormSubmit（https://formsubmit.co）経由で loversgreen0914@gmail.com に届く。
+  // 最初の1通だけ、届いた確認メールの「Activate Form」を押すと以後そのまま届くようになる。
   const form = $("#booking-form"), status = $("#form-status");
+  const gmailLink = (sub, body) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(C.email)}&su=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     const data = new FormData(form);
-    if (!C.formEndpoint) {
-      const body = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
-      location.href = `mailto:${C.email}?subject=${encodeURIComponent("[Booking] " + data.get("type"))}&body=${encodeURIComponent(body)}`;
-      return;
-    }
+    const subject = "[Lover's Green] " + (data.get("type") || "お問い合わせ") + "（" + (data.get("name") || "") + "）";
+    const body = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join("\n");
+    const fallback = `送信できませんでした。お手数ですが <a href="${gmailLink(subject, body)}" target="_blank" rel="noopener">Gmailで送る</a> か、${esc(C.email)} へ直接ご連絡ください。`;
+    if (!C.formEndpoint) { status.innerHTML = fallback; return; }
     status.textContent = "送信中...";
+    const btn = form.querySelector('button[type="submit"]'); btn.disabled = true;
     try {
-      const r = await fetch(C.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
-      if (!r.ok) throw 0;
+      const payload = Object.fromEntries(data.entries());
+      payload._subject = subject; payload._template = "table"; payload._replyto = data.get("email");
+      const r = await fetch(C.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
       form.reset();
       status.textContent = "送信しました。数日以内にご連絡します。";
-    } catch {
-      status.textContent = "送信できませんでした。お手数ですがメールでご連絡ください。";
-    }
+    } catch (e) {
+      status.innerHTML = fallback;
+    } finally { btn.disabled = false; }
   });
+
+  // ---------- 各パーティーの写真（外部ページへ） ----------
+  // events.js の photosUrl に写真のページ（Googleフォト / Googleドライブ / カメラマンのInstagram など）を入れるとボタンが出る。
 })();
