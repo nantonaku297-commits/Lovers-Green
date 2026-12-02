@@ -88,9 +88,9 @@
     if (e.infoUrl) acts.push(`<a class="btn btn-ghost" href="${esc(e.infoUrl)}" target="_blank" rel="noopener">詳細</a>`);
     return `<li class="event">
       <div class="event-date"><span class="md">${md}</span><span class="y">${d.getFullYear()} ${WD[d.getDay()]}</span></div>
-      <div><p class="event-title"><button class="ev-open" data-ev="${EVENTS.indexOf(e)}">${badge}${esc(e.title)}</button></p><p class="event-meta">${meta}${lineup}</p>${e.note ? `<p class="event-note">${esc(e.note)}</p>` : ""}</div>
+      <div class="event-info"><p class="event-title">${badge}${esc(e.title)}</p><p class="event-meta">${meta}${lineup}</p>${e.note ? `<p class="event-note">${esc(e.note)}</p>` : ""}</div>
       <div class="event-actions">${acts.join("")}</div>
-      ${e.flyer ? `<button class="ev-open ev-open-pic" data-ev="${EVENTS.indexOf(e)}" aria-label="${esc(e.title)} の詳細"><img class="event-flyer" src="${esc(e.flyer)}" alt="${esc(e.title)} flyer" loading="lazy"></button>` : ""}
+      ${e.flyer ? `<div class="event-pic"><img class="event-flyer" src="${esc(e.flyer)}" alt="${esc(e.title)} flyer" loading="lazy"></div>` : ""}
     </li>`;
   }
   function renderEvents(which) {
