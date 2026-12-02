@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Jost:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho+B1:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261202i">
+  <link rel="stylesheet" href="style.css?v=20261202j">
   <style>html,body{overflow-x:clip}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
@@ -45,6 +45,7 @@
     <a href="#about">About</a>
     <a href="#schedule">Schedule</a>
     <a href="#events">Events</a>
+    <a href="#photos">Photos</a>
     <a href="#rental">Rental</a>
     <a href="#mix">Mix</a>
     <a href="#vision">Vision</a>
@@ -311,6 +312,17 @@
     </div>
   </section>
 
+  <!-- PHOTOS：パーティーごとの写真（Googleドライブへ飛ぶ）。リンクは config.js の photos と events.js の photosUrl -->
+  <section class="section section-photos" id="photos">
+    <div class="container">
+      <p class="eyebrow">Photos</p>
+      <h2>パーティーの写真</h2>
+      <p class="lead">毎回カメラマンが撮った当日の写真を、Googleドライブで公開しています。ログイン不要で、誰でも見られて保存できます。</p>
+      <div class="photo-cta" id="photo-cta"></div>
+      <ul class="photo-list" id="photo-list"></ul>
+    </div>
+  </section>
+
   <!-- RENTAL：内容は config.js の rental で編集 -->
   <section class="section section-rental" id="rental">
     <div class="doodles" aria-hidden="true"><svg style="right:3%;top:40px;--s:120px;--r:0deg;--dc:var(--cream)"><use href="#d-wave"/></svg><svg style="left:2%;top:120px;--s:46px;--r:14deg;--dc:var(--mustard)"><use href="#d-star"/></svg><svg style="right:6%;bottom:60px;--s:70px;--r:-8deg;--dc:var(--pink)"><use href="#d-daisy"/></svg></div>
@@ -322,7 +334,7 @@
 
       <div class="rental-grid">
         <div class="rental-flyer">
-          <img src="rental/rental-flyer.jpg?v=20261202i" alt="Lover's Green 機材レンタル 料金表" width="1254" height="1254" loading="lazy">
+          <img src="rental/rental-flyer.jpg?v=20261202j" alt="Lover's Green 機材レンタル 料金表" width="1254" height="1254" loading="lazy">
         </div>
         <div class="rental-tables">
           <div class="rental-box">
@@ -450,10 +462,10 @@
   </div>
 </footer>
 
-<script src="config.js?v=20261202i"></script>
-<script src="events.js?v=20261202i"></script>
-<script src="main.js?v=20261202i"></script>
-<script src="drive.js?v=20261202i"></script>
-<script src="bass.js?v=20261202i"></script>
+<script src="config.js?v=20261202j"></script>
+<script src="events.js?v=20261202j"></script>
+<script src="main.js?v=20261202j"></script>
+<script src="drive.js?v=20261202j"></script>
+<script src="bass.js?v=20261202j"></script>
 </body>
 </html>

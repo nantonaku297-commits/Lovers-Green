@@ -678,3 +678,13 @@ body.modal-open { overflow: hidden; }
   .event-date .md { font-size: 1.9rem; }
   .event-flyer { display: block; width: 100%; }
 }
+
+/* ===== Photos（Googleドライブへのリンク） ===== */
+.photo-cta { margin: 18px 0 26px; }
+.btn.is-disabled { opacity: .55; cursor: default; pointer-events: none; }
+.photo-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.photo-list a { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 12px; background: #fffaf0; color: var(--ink, #2b1d17); text-decoration: none; border: 1px solid rgba(43,29,23,.15); }
+.photo-list img { width: 56px; height: 70px; object-fit: cover; border-radius: 6px; }
+.photo-list b { display: block; font-size: .78rem; letter-spacing: .12em; color: var(--orange, #e8742a); }
+.photo-list span { font-size: .9rem; line-height: 1.35; }
+.photo-list em { font-style: normal; font-size: .8rem; font-weight: 700; color: var(--green, #1f7a42); white-space: nowrap; }

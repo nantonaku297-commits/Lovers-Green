@@ -40,6 +40,13 @@ window.SITE_CONFIG = {
   // プレスキット（EPK）のPDFなど。空なら非表示。
   epkUrl: "",
 
+  // ===== パーティーの写真 =====
+  // GoogleドライブのLover's Green Photosフォルダの共有リンクを folderUrl に入れる。空の間は「準備中」。
+  // イベントごとのフォルダは events.js の photosUrl に入れる。
+  photos: {
+    folderUrl: ""
+  },
+
   // ===== 機材レンタル =====
   // 料金や機材を変えたらここを書き換えるだけでサイトに反映されます。
   rental: {

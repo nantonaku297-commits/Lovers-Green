@@ -314,5 +314,14 @@
   });
 
   // ---------- 各パーティーの写真（外部ページへ） ----------
+  const PH = C.photos || {};
+  const withPhotos = EVENTS.filter((e) => e.photosUrl).sort((a, b) => b.date.localeCompare(a.date));
+  $("#photo-cta").innerHTML = PH.folderUrl
+    ? `<a class="btn btn-primary" href="${esc(PH.folderUrl)}" target="_blank" rel="noopener">写真フォルダを開く（Googleドライブ）</a>`
+    : `<span class="btn btn-ghost is-disabled" aria-disabled="true">写真フォルダ 準備中</span>`;
+  $("#photo-list").innerHTML = withPhotos.map((e) => `<li><a href="${esc(e.photosUrl)}" target="_blank" rel="noopener">
+      ${e.flyer ? `<img src="${esc(e.flyer)}" alt="" loading="lazy">` : ""}
+      <span><b>${esc(e.date.replace(/-/g, "."))}</b>${esc(e.title)}</span><em>写真を見る</em></a></li>`).join("");
+
   // events.js の photosUrl に写真のページ（Googleフォト / Googleドライブ / カメラマンのInstagram など）を入れるとボタンが出る。
 })();
