@@ -92,7 +92,7 @@
     palms.style.backgroundPositionX = `${x * 0.35}px`;
 
     // 最後はトラックが右へ走り去る
-    const exit = smooth(T_END + 0.02, 1, p);
+    const exit = smooth(T_END + 0.01, 0.95, p);
     const truckX = exit * exit * vw * 1.1;
 
     // 積み込み：クレーンが吊ったコンテナを荷台に下ろし、クレーンは上へ戻る
@@ -118,12 +118,12 @@
     if (t > 0 && t < 0.985) {
       boards.forEach((b, i) => { if (x + i * gap + bw / 2 <= focus + gap * 0.5) active = i; });
     }
-    setCaption(active);
+    setCaption(p > T_END + 0.03 ? -1 : active);
 
     title.style.opacity = 1 - smooth(T_LOAD, T_START, p);
     title.style.transform = `translateY(${-smooth(T_LOAD, T_START, p) * 40}px)`;
     hint.style.opacity = 1 - smooth(0.0, 0.03, p);
-    const endOn = smooth(T_END + 0.05, 0.99, p);
+    const endOn = smooth(0.93, 0.995, p);
     endBox.style.opacity = endOn;
     endBox.style.transform = `translateY(${(1 - endOn) * 30}px)`;
     endBox.style.pointerEvents = endOn > 0.6 ? "auto" : "none";

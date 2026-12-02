@@ -86,7 +86,7 @@
     const lineup = e.lineup && e.lineup.length ? "<br>Lineup: " + e.lineup.map(esc).join(", ") : "";
     const acts = [];
     if (!isPast && e.ticketUrl && C.features && C.features.tickets) acts.push(`<a class="btn btn-primary" href="${esc(e.ticketUrl)}" target="_blank" rel="noopener">チケット</a>`);
-    if (e.infoUrl) acts.push(`<a class="btn btn-ghost" href="${esc(e.infoUrl)}" target="_blank" rel="noopener">詳細</a>`);
+    if (e.infoUrl) acts.push(`<a class="btn btn-ghost" href="${esc(e.infoUrl)}" target="_blank" rel="noopener">Instagramで見る</a>`);
     if (e.photosUrl) acts.push(`<a class="btn btn-ghost" href="${esc(e.photosUrl)}" target="_blank" rel="noopener">当日の写真を見る</a>`);
     return `<li class="event">
       <div class="event-date"><span class="md">${md}</span><span class="y">${d.getFullYear()} ${WD[d.getDay()]}</span></div>

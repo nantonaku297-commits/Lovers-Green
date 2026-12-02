@@ -688,3 +688,15 @@ body.modal-open { overflow: hidden; }
 .photo-list b { display: block; font-size: .78rem; letter-spacing: .12em; color: var(--orange, #e8742a); }
 .photo-list span { font-size: .9rem; line-height: 1.35; }
 .photo-list em { font-style: normal; font-size: .8rem; font-weight: 700; color: var(--green, #1f7a42); white-space: nowrap; }
+
+/* ===== 見やすさの調整（12/2 チェック） ===== */
+/* 暗い背景の「詳細」ボタンが見えなかったのを修正 */
+.section-dark .btn-ghost { color: var(--cream, #f6ead2); border: 1px solid rgba(246,234,210,.6); background: transparent; }
+.section-dark .btn-ghost:hover { background: var(--cream, #f6ead2); color: var(--ink, #2b1d17); }
+/* Visionのステップ：オレンジの上で文字が薄かったのを修正 */
+.section-vision .roadmap b { color: var(--ink, #2b1d17); opacity: .75; }
+.section-vision .roadmap li.done b { color: #fff; opacity: 1; }
+.section-vision .roadmap span { color: var(--ink, #2b1d17); font-weight: 500; }
+.section-vision > .container > .lead.small { color: var(--ink, #2b1d17); }
+/* 機材レンタル：スマホで料金表の画像が大きすぎたので縮める */
+@media (max-width: 820px) { .rental-flyer { max-width: 340px; margin: 0 auto; } }
