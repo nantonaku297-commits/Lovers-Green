@@ -674,7 +674,7 @@ body.modal-open { overflow: hidden; }
   .event-info { grid-area: info; }
   .event-actions { grid-area: acts; }
   .event-actions:empty { display: none; }
-  .event-pic { grid-area: pic; }
+  .event-pic { grid-area: pic; align-self: start; position: sticky; top: 80px; }
   .event-date .md { font-size: 1.9rem; }
   .event-flyer { display: block; width: 100%; }
 }
