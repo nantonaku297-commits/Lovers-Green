@@ -324,4 +324,22 @@
       <span><b>${esc(e.date.replace(/-/g, "."))}</b>${esc(e.title)}</span><em>写真を見る</em></a></li>`).join("");
 
   // events.js の photosUrl に写真のページ（Googleフォト / Googleドライブ / カメラマンのInstagram など）を入れるとボタンが出る。
+
+  // ---------- 動き：スクロールで要素がふわっと出る ----------
+  const revealSel = [".section .eyebrow", ".section h2", ".section .lead", ".about-logo", ".prose p", ".card", "#event-list .event",
+    ".photo-cta", ".photo-list li", ".rental-flyer", ".rental-box", ".rental-for", ".player", ".roadmap li", ".phone", ".form", ".ig-handle"].join(",");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    const arm = () => document.querySelectorAll(revealSel).forEach((el) => {
+      if (el.classList.contains("reveal") || el.closest("#drive")) return;
+      const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => c.matches(revealSel)) : [];
+      el.style.setProperty("--d", `${Math.min(sibs.indexOf(el), 5) * 0.08}s`);
+      el.classList.add("reveal"); io.observe(el);
+    });
+    arm();
+    // スケジュールのタブ切り替えで増えた行にも付ける
+    document.querySelectorAll(".filter button").forEach((b) => b.addEventListener("click", () => setTimeout(arm, 0)));
+  }
 })();
