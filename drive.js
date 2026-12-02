@@ -1,6 +1,6 @@
 // ===== HERO：トラック × フライヤーの演出 =====
 // PC：縦スクロールに合わせて道路と看板（フライヤー）が流れ、トラックが走っているように見せる。
-// スマホ：トップ画面を横にスワイプするとトラックが進む（縦スクロールはそのまま下の内容へ）。
+// スマホ・タブレット：トップ画面を横にスワイプするとトラックが進む（縦スクロールはそのまま下の内容へ）。
 // フライヤーをタップ / クリックすると詳細が開く（main.js の LG_openEvent）。
 // フライヤーは events.js の EVENTS から古い順に自動で並びます。
 (function () {
@@ -30,7 +30,8 @@
   if (!n) { section.classList.add("is-static"); return; }
 
   // スマホはスワイプで進める
-  const swipeMQ = window.matchMedia("(max-width: 820px)");
+  // 画面幅ではなく「タッチ操作の端末か」で判定する（PCでウィンドウを狭くしてもスクロールで進む）
+  const swipeMQ = window.matchMedia("(hover: none) and (pointer: coarse)");
   let swipe = swipeMQ.matches, sp = 0, vel = 0, glide = 0;
   // PCのスクロールの長さ：フライヤー1枚につき画面0.45枚分
   const setHeight = () => {
