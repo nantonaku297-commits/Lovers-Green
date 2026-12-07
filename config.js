@@ -35,7 +35,7 @@ window.SITE_CONFIG = {
   // サイトで流せる曲（audioフォルダ）。空なら非表示。
   tracks: [
     { title: "Guidance", artist: "Lover's Green Dub", src: "audio/guidance_lovers_green_dub.mp3" },
-    { title: "遊びにおいで", artist: "Lover's Green Dub", src: "audio/asobini_oide_lovers_green_dub.mp3" }
+    { title: "遊びにおいで (Lover's Green Dub)", artist: "Star I", src: "audio/asobini_oide_lovers_green_dub.mp3" }
   ],
 
   // プレスキット（EPK）のPDFなど。空なら非表示。
