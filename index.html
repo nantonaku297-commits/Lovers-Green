@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261203a">
-  <link rel="stylesheet" href="theme.css?v=20261203a">
+  <link rel="stylesheet" href="style.css?v=20261207a">
+  <link rel="stylesheet" href="theme.css?v=20261207a">
   <style>html,body{overflow-x:clip}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
@@ -64,6 +64,12 @@
       <div class="drive-track" id="drive-track" aria-label="過去のイベントフライヤー"></div>
 
       <div class="drive-road" id="drive-road" aria-hidden="true"></div>
+      <div class="drive-roadtext" id="drive-roadtext" aria-hidden="true"></div>
+      <div class="swipe-hint" id="swipe-hint" aria-hidden="true">
+        <span class="swipe-hand"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M15 22V9a3 3 0 0 1 6 0v9l7 1.5a3 3 0 0 1 2.4 3.3L29 33H16l-6-8a2.6 2.6 0 0 1 4-3.3z" fill="#fff" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <span class="swipe-text">← 横にスワイプして進む</span>
+      </div>
+      <button class="swipe-next" id="swipe-next" aria-label="次へ進む">›</button>
 
       <div class="drive-truck" id="drive-truck" aria-hidden="true">
         <div class="truck-body">
@@ -335,7 +341,7 @@
 
       <div class="rental-grid">
         <div class="rental-flyer">
-          <img src="rental/rental-flyer.jpg?v=20261203a" alt="Lover's Green 機材レンタル 料金表" width="1254" height="1254" loading="lazy">
+          <img src="rental/rental-flyer.jpg?v=20261207a" alt="Lover's Green 機材レンタル 料金表" width="1254" height="1254" loading="lazy">
         </div>
         <div class="rental-tables">
           <div class="rental-box">
@@ -375,11 +381,14 @@
     <div class="bass" id="bass" hidden aria-hidden="true">
       <canvas id="bass-wave"></canvas>
       <div class="bass-wall" id="bass-wall"></div>
+      <!-- 踊るロゴ（Art: Yoppy）。曲を再生すると低音に合わせて文字が跳ねる -->
+      <div class="dance" id="dance" role="img" aria-label="Lover's Green"></div>
     </div>
     <div class="container">
       <p class="eyebrow">Mix</p>
       <h2>まずは音を聴いてください</h2>
       <div class="tracks" id="tracks"></div>
+      <p class="art-credit">Logo art by Yoppy</p>
       <div class="mixes" id="mixes"></div>
     </div>
   </section>
@@ -463,10 +472,10 @@
   </div>
 </footer>
 
-<script src="config.js?v=20261203a"></script>
-<script src="events.js?v=20261203a"></script>
-<script src="main.js?v=20261203a"></script>
-<script src="drive.js?v=20261203a"></script>
-<script src="bass.js?v=20261203a"></script>
+<script src="config.js?v=20261207a"></script>
+<script src="events.js?v=20261207a"></script>
+<script src="main.js?v=20261207a"></script>
+<script src="drive.js?v=20261207a"></script>
+<script src="bass.js?v=20261207a"></script>
 </body>
 </html>

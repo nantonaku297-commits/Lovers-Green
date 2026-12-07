@@ -14,8 +14,23 @@
     `<div class="cab${i % 3 === 1 ? " cab-top" : ""}"><span class="cone cone-s"></span><span class="cone cone-l"></span></div>`
   ).join("");
 
+  // 踊るロゴ（Art: Yoppy）：文字ごとに切り出した画像を並べ、1文字ずつ跳ねさせる
+  // x, y, w, h は元の絵（幅533×高さ470）の中の位置
+  const LETTERS = [
+    ["l0", 14, 21, 92, 211], ["l1", 106, 22, 76, 210], ["l2", 182, 10, 96, 215], ["l3", 278, 9, 92, 211], ["l4", 370, 5, 68, 212], ["l5", 438, 21, 95, 189],
+    ["l6", 1, 229, 207, 220], ["l7", 208, 236, 104, 227], ["l8", 312, 241, 96, 226], ["l9", 408, 243, 115, 219]
+  ];
+  const AW = 533, AH = 470;
+  const dance = document.getElementById("dance");
+  let glyphs = [];
+  if (dance) {
+    dance.innerHTML = LETTERS.map(([f, x, y, w2, h2]) =>
+      `<img src="dance/${f}.png" alt="" draggable="false" style="left:${(x / AW) * 100}%;top:${(y / AH) * 100}%;width:${(w2 / AW) * 100}%">`).join("");
+    glyphs = [...dance.querySelectorAll("img")];
+  }
+
+  // 「視差効果を減らす」設定では、曲を再生していない間は止めておく（再生中だけ動く）
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) return;
 
   const canvas = document.getElementById("bass-wave");
   const ctx = canvas.getContext("2d");
@@ -68,6 +83,23 @@
       kick = Math.min(1, hit + lo * 0.35);
       bass = Math.min(1, lo);
       energy = Math.min(1.5, lo * 1.1 + mid * 0.4 + hit + push * 0.4);
+    }
+
+    const live = !!(an && window.LG_PLAYING);
+    if (reduce && !live) { kick = 0; bass = 0; energy = 0.15; }
+
+    // 文字のダンス：1文字ずつ少しずらして跳ねる。曲の低音が強いほど大きく。
+    if (glyphs.length) {
+      const amp = live ? 1 : 0.45;
+      glyphs.forEach((g, i) => {
+        const ph = i * 0.55 + (i > 5 ? 1.7 : 0);
+        const sway = Math.sin(s * (live ? 4.2 : 2.4) + ph);
+        const hop = Math.max(0, Math.sin(s * (live ? 8.4 : 3.3) + ph * 1.3));
+        const y = -(hop * 10 + kick * 26 * (0.6 + 0.4 * Math.sin(ph * 2.1)) + bass * 8) * amp;
+        const rot = sway * (live ? 7 : 4) * amp + (i % 2 ? 1 : -1) * kick * 6 * amp;
+        const sc = 1 + kick * 0.08 * amp;
+        g.style.transform = `translate3d(0,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      });
     }
 
     box.style.setProperty("--kick", kick.toFixed(3));

@@ -25,6 +25,17 @@
     </figure>`).join("");
   const boards = [...track.querySelectorAll(".board")];
 
+  // 道路標識「ROAD TO ZION」（最初のフライヤーの手前に立つ）
+  const sign = document.createElement("div");
+  sign.className = "zion-sign";
+  sign.setAttribute("aria-label", "Road to Zion");
+  sign.innerHTML = `<div class="zs-plate"><span class="zs-small">ROAD TO</span><span class="zs-big">ZION</span><span class="zs-arrow">→</span></div><i class="zs-post"></i><i class="zs-post"></i>`;
+  track.prepend(sign);
+
+  // 道路に描いた「DON'T STOP MUSIC」
+  const roadText = $("drive-roadtext");
+  const swipeHint = $("swipe-hint"), nextBtn = $("swipe-next");
+
   // 「視差効果を減らす」設定のPCでも、スクロールに合わせて動く演出は見せる（自動で走る導入だけ省く）
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!n) { section.classList.add("is-static"); return; }
@@ -55,6 +66,11 @@
     bw = boards[0].offsetWidth;
     gap = bw + Math.max(40, vw * 0.06);
     boards.forEach((b, i) => (b.style.left = `${i * gap}px`));
+    sign.style.left = `${-Math.max(gap * 0.75, 150)}px`;
+    if (roadText) {
+      const step = Math.max(vw * 0.9, 520), count = Math.ceil(((n + 2) * gap + vw * 2) / step) + 1;
+      roadText.innerHTML = Array.from({ length: count }, (_, i) => `<span style="left:${i * step - vw * 0.4}px">DON'T STOP MUSIC</span>`).join("");
+    }
     // SVG上のタイヤ半径46 → 画面上のpx
     wheelR = 46 * (truck.querySelector("svg").getBoundingClientRect().width / 1400) || 20;
     update();
@@ -88,6 +104,8 @@
     const travel = vw + (n - 1) * gap + bw + 60;
     const x = vw - t * travel;
     track.style.transform = `translate3d(${x}px,0,0)`;
+    if (roadText) roadText.style.transform = `translate3d(${x}px,0,0)`;
+    if (swipe && nextBtn) nextBtn.classList.toggle("is-hidden", p > 0.985);
     road.style.backgroundPositionX = `${x}px`;
     palms.style.backgroundPositionX = `${x * 0.35}px`;
 
@@ -144,6 +162,43 @@
     if (sp <= 0 || sp >= 1) vel = 0;
     update(); glide = requestAnimationFrame(animateGlide);
   };
+  // ---------- 初めての人向け：スワイプの案内 ----------
+  let hinted = false;
+  function hideHint() { if (hinted) return; hinted = true; swipeHint && swipeHint.classList.add("is-gone"); }
+  // 少しだけ自動で進めて「横に動く」ことを見せる
+  const demo = () => {
+    if (!swipe || sp > 0.001 || hinted) return;
+    const t0 = performance.now(), D = 1500, peak = 0.05;
+    const step = (now) => {
+      if (hinted || down) return;
+      const k = Math.min(1, (now - t0) / D);
+      sp = peak * Math.sin(Math.PI * k) * (1 - k * 0.6);
+      update();
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (swipe) { swipeHint && swipeHint.classList.add("is-on"); setTimeout(demo, 900); }
+  // 「›」ボタン：次のフライヤーまで進む
+  const goTo = (target) => {
+    cancelAnimationFrame(glide); vel = 0;
+    const from = sp, to = clamp(target), t0 = performance.now(), D = 650;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+      sp = from + (to - from) * e; update();
+      if (k < 1) glide = requestAnimationFrame(step);
+    };
+    glide = requestAnimationFrame(step);
+  };
+  if (nextBtn) nextBtn.addEventListener("click", () => {
+    hideHint();
+    // 次のフライヤーが画面の中央付近に来る位置
+    const travel = vw + (n - 1) * gap + bw + 60;
+    const want = (k) => T_START + ((vw - (vw * 0.5 - bw / 2 - k * gap)) / travel) * (T_END - T_START);
+    let k = 0; while (k < n && want(k) <= sp + 0.004) k++;
+    goTo(k < n ? want(k) : 1);
+  });
+
   stage.addEventListener("pointerdown", (ev) => {
     if (!swipe || ev.button > 0) return;
     if (ev.target.closest("a, button")) return;
@@ -154,7 +209,7 @@
     if (!down) return;
     const dx = ev.clientX - lastX, now = performance.now();
     moved += Math.abs(dx);
-    if (Math.abs(ev.clientX - down.x) > 8) dragged = true;
+    if (Math.abs(ev.clientX - down.x) > 8) { dragged = true; hideHint(); }
     sp = clamp(sp - dx / swipeLen());
     vel = (-dx / swipeLen()) / Math.max(1, now - lastT);
     lastX = ev.clientX; lastT = now;

@@ -192,20 +192,26 @@
   $("#mixes").innerHTML = (reelHtml ? `<div class="reels">${reelHtml}</div>` : "") + (mixHtml ||
     ((C.tracks || []).length ? "" : '<div class="placeholder">Mix 準備中。SoundCloud / Mixcloud の埋め込みURLを config.js に追加すると表示されます。</div>'));
 
-  // ---------- Track player（曲を再生すると波形とスピーカーが音に合わせて揺れる） ----------
+  // ---------- Track player（曲を再生すると波形・スピーカー・ロゴが音に合わせて揺れる） ----------
   const tracks = C.tracks || [];
   if (tracks.length) {
-    const t = tracks[0];
     $("#tracks").innerHTML = `<div class="player" id="player">
       <button class="player-btn" id="player-btn" aria-label="再生"><span class="i-play"></span></button>
-      <div class="player-info"><b>${esc(t.title)}</b><small>${esc(t.artist || "")}</small>
+      <div class="player-info"><b id="player-title"></b><small id="player-artist"></small>
         <div class="player-bar" id="player-bar"><i id="player-fill"></i></div></div>
       <span class="player-time" id="player-time">0:00</span>
-      <audio id="player-audio" preload="none" src="${esc(t.src)}"></audio></div>`;
+      <audio id="player-audio" preload="none"></audio></div>
+      ${tracks.length > 1 ? `<ol class="playlist" id="playlist">${tracks.map((t, i) => `<li><button data-t="${i}"><span class="pl-no">${String(i + 1).padStart(2, "0")}</span><span class="pl-t">${esc(t.title)}</span><span class="pl-a">${esc(t.artist || "")}</span></button></li>`).join("")}</ol>` : ""}`;
     const audio = $("#player-audio"), btn = $("#player-btn"), fill = $("#player-fill"), time = $("#player-time"), bar = $("#player-bar");
-    let actx = null, analyser = null;
+    let actx = null, analyser = null, cur = 0;
     const fmt = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
-    btn.addEventListener("click", async () => {
+    const load = (i) => {
+      cur = i; const t = tracks[i];
+      audio.src = t.src; $("#player-title").textContent = t.title; $("#player-artist").textContent = t.artist || "";
+      fill.style.transform = "scaleX(0)"; time.textContent = "0:00";
+      document.querySelectorAll("#playlist button").forEach((b) => b.classList.toggle("is-cur", +b.dataset.t === i));
+    };
+    const ensureCtx = async () => {
       if (!actx) {
         try {
           actx = new (window.AudioContext || window.webkitAudioContext)();
@@ -216,8 +222,16 @@
         } catch (e) { /* 解析できない環境でも再生はする */ }
       }
       if (actx && actx.state === "suspended") await actx.resume();
-      if (audio.paused) audio.play(); else audio.pause();
-    });
+    };
+    load(0);
+    btn.addEventListener("click", async () => { await ensureCtx(); if (audio.paused) audio.play(); else audio.pause(); });
+    document.querySelectorAll("#playlist button").forEach((b) => b.addEventListener("click", async () => {
+      await ensureCtx(); const i = +b.dataset.t;
+      if (i === cur && !audio.paused) { audio.pause(); return; }
+      if (i !== cur) load(i);
+      audio.play();
+    }));
+    audio.addEventListener("ended", () => { if (cur < tracks.length - 1) { load(cur + 1); audio.play(); } });
     audio.addEventListener("play", () => { $("#player").classList.add("is-playing"); btn.setAttribute("aria-label", "一時停止"); window.LG_PLAYING = true; });
     audio.addEventListener("pause", () => { $("#player").classList.remove("is-playing"); btn.setAttribute("aria-label", "再生"); window.LG_PLAYING = false; });
     audio.addEventListener("timeupdate", () => {
