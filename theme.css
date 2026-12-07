@@ -266,3 +266,17 @@ h2 span { color: var(--ink) !important; }
 .playlist button.is-cur .pl-no, .playlist button.is-cur .pl-t { color: #f2c230; }
 .swipe-hint { bottom: auto; top: 40%; }
 .drive.is-swipe .drive-hint { display: none !important; }
+
+/* ===== 12/7 プロフィール・Vision更新 ===== */
+.about-sub { margin: 4px 0 0; font-size: .78rem; letter-spacing: .14em; color: var(--sub); line-height: 1.9; }
+.about-h { font-size: .72rem !important; letter-spacing: .2em; color: var(--sub) !important; font-weight: 600 !important; margin: 28px 0 10px !important; }
+.venues { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.venues li { padding: 12px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+.venues b { display: block; font-size: .92rem; color: var(--ink); }
+.venues span { font-size: .75rem; color: var(--sub); }
+.cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important; }
+.roadmap ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.roadmap ul li { position: relative; padding: 0 0 8px 14px !important; border: 0 !important; font-size: .88rem; line-height: 1.6; color: var(--ink); font-weight: 500; }
+.roadmap ul li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--ink); }
+.roadmap li.goal span { display: block; margin-top: 10px; font-size: 1.25rem; font-weight: 800; color: var(--accent) !important; line-height: 1.35; }
+@media (max-width: 820px) { .roadmap { grid-template-columns: 1fr !important; } }

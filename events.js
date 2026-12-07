@@ -105,7 +105,7 @@ window.EVENTS = [
   {
     date: "2026-11-09", open: "16:00", close: "21:00",
     title: "GREEN MONDAY グリマン",
-    venue: "ヤマブキ", city: "", type: "own",
+    venue: "山吹", city: "辻堂", type: "own",
     lineup: ["Lovers Green & Friends"],
     price: "ADM ¥1,000",
     note: "21:00からLounge Time",
@@ -126,18 +126,23 @@ window.EVENTS = [
 // ===== 主催イベントシリーズの紹介 =====
 window.SERIES = [
   {
-    name: "LOVER'S GREEN",
-    desc: "Frequency Chigasakiを中心に開いているメインパーティー。ゲストのライブとDJ / サウンドで夕方から夜まで。",
+    name: "Lover's Green",
+    desc: "Frequency（茅ヶ崎）、BUTCHER No Ginger（江ノ島）、Backyard（横浜）を中心に開くメインパーティー。Artist / DJ / Sound / Live paint / VJをゲストに呼び、季節に合わせて開催。",
     freq: "Main Party"
   },
   {
-    name: "DJ Cruising Party",
-    desc: "横浜みなとみらいの船上で開いたクルージングパーティー。LOVER'S GREENの始まりのイベント。",
-    freq: "Since 2024"
+    name: "Cruising Party",
+    desc: "年に1度の横浜みなとみらいクルージング。Lover's Greenが始動したイベント。",
+    freq: "年1回 / 横浜"
   },
   {
-    name: "GREEN MONDAY",
-    desc: "Lovers Green & Friendsによる月曜のパーティー。",
-    freq: "Monday Party"
+    name: "IRIE SUNDAY",
+    desc: "疲れた心をReggae musicで癒そう。海の風を感じながら、音楽、食事、物販出店を楽しめる茅ヶ崎の野外パーティー。",
+    freq: "年2回 / 日曜・野外"
+  },
+  {
+    name: "Green Monday",
+    desc: "辻堂・山吹でのローカルパーティー。Lover's Green sound only。Jinta & Sayakaのフードも。月曜日から茅ヶ崎の風を感じたい人は是非。",
+    freq: "毎月第4月曜 / 辻堂"
   }
 ];
