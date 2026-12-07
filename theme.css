@@ -280,3 +280,10 @@ h2 span { color: var(--ink) !important; }
 .roadmap ul li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 1px; background: var(--ink); }
 .roadmap li.goal span { display: block; margin-top: 10px; font-size: 1.25rem; font-weight: 800; color: var(--accent) !important; line-height: 1.35; }
 @media (max-width: 820px) { .roadmap { grid-template-columns: 1fr !important; } }
+
+/* ===== スポンサー募集 ===== */
+.sponsor-list { list-style: none; padding: 0; margin: 0 0 26px; border-top: 1px solid var(--line); }
+.sponsor-list li { padding: 12px 0 12px 18px; border-bottom: 1px solid var(--line); position: relative; font-weight: 500; }
+.sponsor-list li::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; background: var(--accent); transform: translateY(-50%); }
+#sponsor { background: var(--rasta) top / 100% 4px no-repeat, #fff !important; }
+@media (max-width: 1100px) { .nav { gap: 16px !important; } }
