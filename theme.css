@@ -287,3 +287,44 @@ h2 span { color: var(--ink) !important; }
 .sponsor-list li::before { content: ""; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; background: var(--accent); transform: translateY(-50%); }
 #sponsor { background: var(--rasta) top / 100% 4px no-repeat, #fff !important; }
 @media (max-width: 1100px) { .nav { gap: 16px !important; } }
+
+/* ===== 12/15 CRO改修 ===== */
+/* 1. ファーストビュー：メインCTAを1つに絞り、サブはテキストリンク */
+.hero-copy { margin: 14px 0 0; font-size: clamp(.9rem, 1.4vw, 1.05rem); font-weight: 700; line-height: 1.7; color: var(--ink); }
+.drive-end .hero-copy { margin: -4px 0 18px; }
+.btn-lg { padding: 18px 34px !important; font-size: .95rem !important; }
+.btn-block { width: 100%; }
+.hero-actions-main { margin-bottom: 6px; }
+.hero-sublinks { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 10px 0 0; }
+.hero-sublinks a { color: var(--ink); font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
+.hero-sublinks a:hover { color: var(--accent); }
+
+/* 4. ヘッダー：Bookingを常に見える位置に（スマホはハンバーガーの横） */
+.header-cta { display: none; }
+@media (max-width: 820px) {
+  .header-cta { display: inline-flex; align-items: center; margin-left: auto; margin-right: 10px; background: var(--accent); color: #fff !important; font-family: var(--label); font-weight: 700; font-size: .78rem; letter-spacing: .12em; padding: 10px 14px; text-decoration: none; min-height: 40px; }
+}
+.nav a.nav-cta { background: var(--accent) !important; }
+.nav a.nav-cta:hover { background: var(--ink) !important; }
+
+/* 2. フォーム */
+.form-extra { display: grid; gap: 16px; }
+.form-extra:empty { display: none; }
+.form-assure { margin: 0; font-size: .82rem; line-height: 1.8; color: var(--sub); }
+.form-assure a { color: var(--ink); font-weight: 700; }
+.form input, .form select, .form textarea { min-height: 48px; font-size: 16px !important; }
+
+/* 3. 予定イベントのステータスバッジ */
+.ev-status { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.ev-status span { font-size: .72rem; font-weight: 700; letter-spacing: .06em; padding: 4px 10px; background: #fff3c4; color: var(--ink); border: 1px solid #f2c230; }
+.event-actions .btn { min-height: 44px; display: inline-flex; align-items: center; }
+
+/* 5. Mix・Photosの下の相談導線 */
+.cv-block { margin-top: 40px; padding: 24px; border: 1px solid var(--line); background: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.cv-block p { margin: 0; font-weight: 700; line-height: 1.7; flex: 1 1 280px; }
+.cv-block-dark { background: #1b1b1b; border-color: #2e2e2e; }
+.cv-block-dark p { color: #fff; }
+.cv-block-dark .btn-primary { background: #fff !important; color: #111 !important; border-color: #fff !important; }
+@media (max-width: 820px) { .cv-block .btn { width: 100%; text-align: center; } }
+/* PCで画面の高さが低いとき、タイトル下のコピーがZION看板と重なるので隠す（最後の画面に同じコピーあり） */
+@media (min-width: 821px) and (max-height: 900px) { .drive-title .hero-copy { display: none; } }

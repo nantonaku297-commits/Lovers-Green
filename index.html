@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261207e">
-  <link rel="stylesheet" href="theme.css?v=20261207e">
+  <link rel="stylesheet" href="style.css?v=20261215a">
+  <link rel="stylesheet" href="theme.css?v=20261215a">
   <style>html,body{overflow-x:clip}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
@@ -42,12 +42,13 @@
   <button class="nav-toggle" aria-label="メニュー" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
+  <a href="#booking" class="header-cta">Booking</a>
   <nav class="nav" aria-label="メイン">
-    <a href="#about">About</a>
     <a href="#schedule">Schedule</a>
+    <a href="#rental">Rental</a>
+    <a href="#about">About</a>
     <a href="#events">Events</a>
     <a href="#photos">Photos</a>
-    <a href="#rental">Rental</a>
     <a href="#mix">Mix</a>
     <a href="#vision">Vision</a>
     <a href="#sponsor">Sponsor</a>
@@ -244,6 +245,7 @@
         <p class="eyebrow" data-config="base"></p>
         <h1>LOVER'S<br><span>GREEN</span></h1>
         <p class="hero-sub">Reggae Sound System &amp; DJ</p>
+        <p class="hero-copy">茅ヶ崎・湘南発のレゲエ・サウンドクルー。<br>初めての人も大歓迎。</p>
       </div>
 
       <div class="drive-caption" id="drive-caption" aria-live="polite"></div>
@@ -251,11 +253,14 @@
       <div class="drive-end" id="drive-end">
         <p class="eyebrow">Since 2024 / From Chigasaki</p>
         <h2>Next stop is<br><span>your party.</span></h2>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#schedule">次のイベントを見る</a>
-          <a class="btn btn-ghost" href="#rental">機材レンタル</a>
-          <a class="btn btn-ghost" href="#booking">出演を依頼する</a>
+        <p class="hero-copy">茅ヶ崎・湘南発。初めての人も大歓迎。</p>
+        <div class="hero-actions hero-actions-main">
+          <a class="btn btn-primary btn-lg" href="#schedule">次のイベントを見る</a>
         </div>
+        <p class="hero-sublinks">
+          <a href="#rental">機材をレンタルしたい →</a>
+          <a href="#booking" data-booking-type="出演依頼（クラブ / バー）">出演を依頼したい →</a>
+        </p>
         <div class="next-event" id="next-event" hidden></div>
       </div>
 
@@ -339,6 +344,10 @@
       <p class="lead">毎回カメラマンが撮った当日の写真を、Googleドライブで公開しています。ログイン不要で、誰でも見られて保存できます。</p>
       <div class="photo-cta" id="photo-cta"></div>
       <ul class="photo-list" id="photo-list"></ul>
+      <div class="cv-block">
+        <p>現場の雰囲気が伝わったら、出演・レンタル・協賛のご相談はこちらから。</p>
+        <a class="btn btn-primary" href="#booking">相談・問い合わせへ</a>
+      </div>
     </div>
   </section>
 
@@ -353,7 +362,7 @@
 
       <div class="rental-grid">
         <div class="rental-flyer">
-          <img src="rental/rental-flyer.jpg?v=20261207e" alt="Lover's Green 機材レンタル 料金表" width="1254" height="1254" loading="lazy">
+          <img src="rental/rental-flyer.jpg?v=20261215a" alt="Lover's Green 機材レンタル 料金表" width="1254" height="1254" loading="lazy">
         </div>
         <div class="rental-tables">
           <div class="rental-box">
@@ -402,6 +411,10 @@
       <div class="tracks" id="tracks"></div>
       <p class="art-credit">Logo art by Yoppy</p>
       <div class="mixes" id="mixes"></div>
+      <div class="cv-block cv-block-dark">
+        <p>この音を、あなたのパーティーでも。出演・機材レンタル・協賛のご相談はこちらから。</p>
+        <a class="btn btn-primary" href="#booking">相談・問い合わせへ</a>
+      </div>
     </div>
   </section>
 
@@ -491,7 +504,8 @@
         <label><span>お名前 / 団体名 <em>必須</em></span><input name="name" required></label>
         <label><span>メールアドレス <em>必須</em></span><input type="email" name="email" required></label>
         <label>ご依頼の種類
-          <select name="type">
+          <select name="type" id="form-type">
+            <option>イベントの予約・チケット</option>
             <option>出演依頼（クラブ / バー）</option>
             <option>出演依頼（フェス / 野外）</option>
             <option>サウンドシステム貸出</option>
@@ -501,12 +515,14 @@
             <option>その他</option>
           </select>
         </label>
+        <div class="form-extra" id="form-extra"></div>
         <div class="row">
           <label>希望日<input type="date" name="date"></label>
           <label>エリア / 会場<input name="venue"></label>
         </div>
         <label><span>内容 <em>必須</em></span><textarea name="message" rows="5" required></textarea></label>
-        <button class="btn btn-primary" type="submit">送信する</button>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">送信する</button>
+        <p class="form-assure">内容を確認して、メールで返信します。<br>お急ぎの場合はInstagramのDM（<a href="https://ig.me/m/lovers__green" target="_blank" rel="noopener">@lovers__green</a>）でも受け付けています。</p>
         <p class="form-status" id="form-status" role="status"></p>
       </form>
     </div>
@@ -521,10 +537,10 @@
   </div>
 </footer>
 
-<script src="config.js?v=20261207e"></script>
-<script src="events.js?v=20261207e"></script>
-<script src="main.js?v=20261207e"></script>
-<script src="drive.js?v=20261207e"></script>
-<script src="bass.js?v=20261207e"></script>
+<script src="config.js?v=20261215a"></script>
+<script src="events.js?v=20261215a"></script>
+<script src="main.js?v=20261215a"></script>
+<script src="drive.js?v=20261215a"></script>
+<script src="bass.js?v=20261215a"></script>
 </body>
 </html>

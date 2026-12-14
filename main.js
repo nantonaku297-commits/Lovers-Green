@@ -85,12 +85,13 @@
     const meta = [time, e.venue, e.city, e.price].filter(Boolean).map(esc).join(" / ");
     const lineup = e.lineup && e.lineup.length ? "<br>Lineup: " + e.lineup.map(esc).join(", ") : "";
     const acts = [];
-    if (!isPast && e.ticketUrl && C.features && C.features.tickets) acts.push(`<a class="btn btn-primary" href="${esc(e.ticketUrl)}" target="_blank" rel="noopener">チケット</a>`);
+    if (!isPast && e.ticketUrl) acts.push(`<a class="btn btn-primary" href="${esc(e.ticketUrl)}" target="_blank" rel="noopener">チケットを買う</a>`);
+    if (!isPast) acts.push(`<a class="btn ${e.ticketUrl ? "btn-ghost" : "btn-primary"} js-reserve" href="#booking" data-event="${esc(e.date.replace(/-/g, ".") + " " + e.title)}">予約・問い合わせ</a>`);
     if (e.infoUrl) acts.push(`<a class="btn btn-ghost" href="${esc(e.infoUrl)}" target="_blank" rel="noopener">Instagramで見る</a>`);
     if (e.photosUrl) acts.push(`<a class="btn btn-ghost" href="${esc(e.photosUrl)}" target="_blank" rel="noopener">当日の写真を見る</a>`);
     return `<li class="event">
       <div class="event-date"><span class="md">${md}</span><span class="y">${d.getFullYear()} ${WD[d.getDay()]}</span></div>
-      <div class="event-info"><p class="event-title">${badge}${esc(e.title)}</p><p class="event-meta">${meta}${lineup}</p>${e.note ? `<p class="event-note">${esc(e.note)}</p>` : ""}</div>
+      <div class="event-info">${!isPast && (e.status || []).length ? `<p class="ev-status">${(e.status || []).map((x) => `<span>${esc(x)}</span>`).join("")}</p>` : ""}<p class="event-title">${badge}${esc(e.title)}</p><p class="event-meta">${meta}${lineup}</p>${e.note ? `<p class="event-note">${esc(e.note)}</p>` : ""}</div>
       <div class="event-actions">${acts.join("")}</div>
       ${e.flyer ? `<div class="event-pic"><img class="event-flyer" src="${esc(e.flyer)}" alt="${esc(e.title)} flyer" loading="lazy"></div>` : ""}
     </li>`;
@@ -288,11 +289,54 @@
     $("#rental").hidden = true;
   }
 
+  // ---------- フォーム：依頼の種類ごとに入力欄を切り替える ----------
+  const typeSel = document.getElementById("form-type");
+  const extra = document.getElementById("form-extra");
+  const msg = document.querySelector('#booking-form textarea[name="message"]');
+  const upcomingNames = upcoming.map((e) => e.date.replace(/-/g, ".") + " " + e.title);
+  const sel = (name, label, opts) => `<label>${label}<select name="${name}">${opts.map((o) => `<option>${esc(o)}</option>`).join("")}</select></label>`;
+  const FORM_TYPES = {
+    "イベントの予約・チケット": {
+      html: () => (upcomingNames.length ? sel("event", "イベント", upcomingNames) : `<label>イベント名<input name="event"></label>`) +
+        `<label>人数<input type="number" name="people" min="1" value="1" inputmode="numeric"></label>`,
+      ph: "予約したいイベント、人数、質問などがあれば書いてください。"
+    },
+    "出演依頼（クラブ / バー）": { html: () => "", ph: "イベント名、日時、出演時間の目安、予算などを書いてください。決まっていない部分は空欄で大丈夫です。" },
+    "出演依頼（フェス / 野外）": { html: () => "", ph: "イベント名、日時、場所、出演時間の目安、予算などを書いてください。" },
+    "サウンドシステム貸出": {
+      html: () => sel("plan", "希望プラン", ["DJセット", "フルセット", "機材単体", "まだ決めていない"]) +
+        sel("pa", "PAサポート（当日の音響）", ["希望しない", "希望する", "相談したい"]),
+      ph: "利用日数、場所、使いたい機材、人数の目安などを書いてください。"
+    },
+    "プライベートパーティー": { html: () => "", ph: "日時、場所、人数、やりたいことなどを書いてください。" },
+    "スポンサー・協賛": {
+      html: () => sel("sponsor", "希望の協賛の形", ["イベントへの協賛", "フライヤー・SNSでの紹介", "会場での出店・物販", "物品の提供", "長期パートナー", "まだ決めていない"]),
+      ph: "会社名・お店の名前、協賛したいイベント、ご予算の目安などを書いてください。"
+    },
+    "取材・メディア": { html: () => "", ph: "媒体名、取材の内容、希望の日時を書いてください。" },
+    "その他": { html: () => "", ph: "" }
+  };
+  const applyType = () => {
+    if (!typeSel) return;
+    const t = FORM_TYPES[typeSel.value] || { html: () => "", ph: "" };
+    extra.innerHTML = t.html();
+    if (msg) msg.placeholder = t.ph;
+  };
+  if (typeSel) { typeSel.addEventListener("change", applyType); applyType(); }
+
+  // スケジュールの「予約・問い合わせ」→ フォームへ移動し、イベント名を入れておく
+  document.addEventListener("click", (ev) => {
+    const r = ev.target.closest(".js-reserve");
+    if (!r || !typeSel) return;
+    typeSel.value = "イベントの予約・チケット"; applyType();
+    const evSel = extra.querySelector('[name="event"]');
+    if (evSel) evSel.value = r.dataset.event;
+  });
+
   // 「フォームで問い合わせる」で依頼の種類を自動選択
   document.querySelectorAll("[data-booking-type]").forEach((a) =>
     a.addEventListener("click", () => {
-      const sel = document.querySelector('#booking-form select[name="type"]');
-      if (sel) sel.value = a.dataset.bookingType;
+      if (typeSel) { typeSel.value = a.dataset.bookingType; applyType(); }
     })
   );
 
